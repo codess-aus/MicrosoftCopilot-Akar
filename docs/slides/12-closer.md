@@ -13,6 +13,4 @@ gradient: ["#2b3436", "#b8793a"]
 <figcaption><a href="../../assets/12%20-%20the%20vision.png">View the full-size slide image</a></figcaption>
 </figure>
 
-## Speaker track
-
 This is Sari, a few years from now. Same street. Dry. The Doomsday Clock says we have seven seconds left. Akar won't stop the clock on its own. But it can give one city, and fifty-three million people, their ground back, by doing what water can't. Jakarta doesn't have to keep sinking. It can grow. Akar: read it, root it, raise it. Thank you.

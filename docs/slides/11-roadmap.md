@@ -13,6 +13,4 @@ gradient: ["#111b25", "#2f8f9d"]
 <figcaption><a href="../../assets/11%20-%20roadmap.png">View the full-size slide image</a></figcaption>
 </figure>
 
-## Speaker track
-
 Root by root, for ten years and beyond. A two-year pilot under three pump stations in Penjaringan, with five hundred seed wells and one Ground Council. By year five, every lifeline in North Jakarta is rooted and rising. By year ten, root crews work in every coastal kampung. After that, the roots keep growing wherever the twin sees sinking. We'll measure three things: sinking under lifelines, ground regained, and households with secure water.

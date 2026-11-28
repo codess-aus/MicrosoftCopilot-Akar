@@ -13,6 +13,4 @@ gradient: ["#2b3436", "#3b6f8a"]
 <figcaption><a href="../../assets/7%20-%20critical%20infrastructure.png">View the full-size slide image</a></figcaption>
 </figure>
 
-## Speaker track
-
 We root the lifelines first. Flood pumps, because they keep every other district dry. Power stations, because the pumps need power. And seawall footings, so the wall rises with its ground instead of sinking with it. This is the most proven part of the plan. In London, engineers injected beneath Big Ben during tunnelling. Without that, the tower would have moved well over a hundred millimetres.

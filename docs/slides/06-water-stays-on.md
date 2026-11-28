@@ -13,6 +13,4 @@ gradient: ["#111a24", "#c8a02e"]
 <figcaption><a href="../../assets/6%20-%20The%20Water%20Stays%20On.png">View the full-size slide image</a></figcaption>
 </figure>
 
-## Speaker track
-
 The brief says Jakarta must keep its water, and Akar keeps it. The wells that sank the city become seed wells, so there's no new drilling in anyone's home. The roots grow only in the clay layers that squeeze. The sand layers that carry the water stay open, so the taps keep running. That's Sari, filling her family's jerrycan at the seed well her neighbour tends. No household loses water at any stage.

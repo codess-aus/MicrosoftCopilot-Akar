@@ -13,6 +13,4 @@ gradient: ["#111b25", "#c99a3e"]
 <figcaption><a href="../../assets/8%20-%20prototype.png">View the full-size slide image</a></figcaption>
 </figure>
 
-## Speaker track
-
 Here's what a root crew sees, using illustrative data. This is Penjaringan in North Jakarta, on a hundred-metre grid coloured by sinking. Pump Station Seven sits inside its rooted zone. Three years ago it was sinking seventy centimetres a year. Today that's zero, and the forecast says the ground beneath it will rise fifteen centimetres in the next twelve months. Forty-one wells became seed wells, and not one home lost water.

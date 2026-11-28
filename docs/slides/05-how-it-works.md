@@ -13,6 +13,4 @@ gradient: ["#1c2a3a", "#3b82a0"]
 <figcaption><a href="../../assets/5%20-%20Read%20it%20Root%20it%20Raise%20it.png">View the full-size slide image</a></figcaption>
 </figure>
 
-## Speaker track
-
 It works in three moves. Read: radar satellites and sensors in every well show which clay is squeezing, block by block, a year ahead. Root: microbes are steered into that clay and turn it to stone. Rise: under the things the city can't lose, we grow thin new layers beneath the footings and lift them, millimetre by millimetre. Every part has a seed today. Europe maps ground motion from space. A 2021 field trial used microbes to cement loose ground. And engineers held Big Ben level by injecting beneath it. The 99 AR leap is doing it in clay, at city scale.

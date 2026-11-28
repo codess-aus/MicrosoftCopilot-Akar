@@ -13,6 +13,4 @@ gradient: ["#111b25", "#2a9d8f"]
 <figcaption><a href="../../assets/3%20-%20Obvious.png">View the full-size slide image</a></figcaption>
 </figure>
 
-## Speaker track
-
 So why not the obvious fixes? Higher seawalls sink with the land. Banning groundwater cuts off water for millions. Refilling the aquifers slows the sinking, but the brief is clear: it can't lift the land back up, because squeezed clay doesn't spring back. And abandoning the coast abandons Sari. Here's our insight. Water can't lift a city back up. But life can.

@@ -9,6 +9,10 @@ gradient: ["#0e1925", "#2a8a94"]
 
 # Akar: Jakarta grows its ground back
 
+<figure class="hero" markdown>
+<img src="assets/hero/01.webp" alt="Akar title slide. A flooded Jakarta skyline at night, glowing towers reflected in the water, with the tagline: Jakarta grows its ground back." width="1600" height="899" fetchpriority="high">
+</figure>
+
 <p class="lead">
 Ninety-nine years after the Rebuild, Jakarta is still sinking.
 Akar, Indonesian for <em>root</em>, grows the ground back by sending engineered

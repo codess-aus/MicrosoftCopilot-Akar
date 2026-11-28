@@ -13,6 +13,4 @@ gradient: ["#0e171f", "#3fbfae"]
 <figcaption><a href="../../assets/4%20-%20Grow%20the%20solution.png">View the full-size slide image</a></figcaption>
 </figure>
 
-## Speaker track
-
 This is what's under Sari's street: layers of soft clay, squeezed flatter every time a well draws water. Akar sends engineered rock-building microbes down the city's own wells. Guided by gentle electric fields, they grow through the clay like roots and knit it into living stone. Stone doesn't squeeze. So the ground stops sinking, even while the water keeps flowing. We're not fighting the ground. We're giving Jakarta new bedrock.

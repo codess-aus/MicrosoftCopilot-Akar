@@ -13,8 +13,6 @@ gradient: ["#1b2939", "#2a6f8a"]
 <figcaption><a href="../../assets/13%20-%20QandA.png">View the full-size slide image</a></figcaption>
 </figure>
 
-## Speaker track
-
 **CRIB:**
 
 - **Clay is hard for microbes today:** current research says field use in fine-grained soils is still limited. That's exactly why electric-field steering is the 99 AR leap; lab work already shows electric fields move the bacteria and control where stone forms.
