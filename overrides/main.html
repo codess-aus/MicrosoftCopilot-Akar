@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{# Each page lists two colours from its hero image in front matter:
+   gradient: ["#background", "#accent"]. They become CSS variables that
+   extra.css turns into the page gradient. #}
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.meta and page.meta.gradient %}
+    <style>
+      :root { --g1: {{ page.meta.gradient[0] }}; --g2: {{ page.meta.gradient[1] }}; }
+    </style>
+  {% endif %}
+{% endblock %}

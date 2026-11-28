@@ -1,0 +1,67 @@
+site_name: Akar, Jakarta grows its ground back
+site_description: Speaker track and hero images for Akar, a showcase entry built with Microsoft Copilot.
+site_url: https://codess-aus.github.io/MicrosoftCopilot-Akar/
+repo_url: https://github.com/codess-aus/MicrosoftCopilot-Akar
+repo_name: codess-aus/MicrosoftCopilot-Akar
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  font: false # use system fonts: faster and no third-party requests
+  palette:
+    # Follows the visitor's system setting first, and the toggle overrides it.
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.footer # previous / next links at the bottom of every page
+    - navigation.top
+    - toc.follow
+    - content.action.edit
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/a11y.js
+
+# The raw speaker notes sit next to the images, so keep them out of the built site.
+exclude_docs: |
+  assets/readme.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+
+edit_uri: edit/main/docs/
+
+nav:
+  - Home: index.md
+  - Slides:
+      - 1. Cover: slides/01-cover.md
+      - 2. The Problem: slides/02-problem.md
+      - 3. Why the Obvious Fixes Fail: slides/03-obvious-fixes-fail.md
+      - 4. The Idea: slides/04-idea.md
+      - 5. How It Works: slides/05-how-it-works.md
+      - 6. The Water Stays On: slides/06-water-stays-on.md
+      - 7. Critical Infrastructure: slides/07-critical-infrastructure.md
+      - 8. Demo, What a Root Crew Sees: slides/08-demo-root-crew.md
+      - 9. Modelled Impact: slides/09-modelled-impact.md
+      - 10. People: slides/10-people.md
+      - 11. Roadmap & Measures: slides/11-roadmap.md
+      - 12. Closer: slides/12-closer.md
+      - 13. Appendix, Q&A: slides/13-appendix-qa.md
+  - References: references.md
