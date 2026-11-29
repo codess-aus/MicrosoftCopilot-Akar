@@ -1,0 +1,27 @@
+{#- Chapter 8: an illustrative map of Penjaringan. widgets.js draws the grid; the buttons step through time.
+    The figures are the ones in the script: 0.70 m a year three years ago, zero today, +0.15 m forecast. -#}
+<div class="widget widget--map" data-map data-reveal>
+  <h3 class="widget__title">Penjaringan root map</h3>
+  <div class="map">
+    <div class="map__stage">
+      <svg class="map__svg" viewBox="0 0 640 340" role="img" aria-labelledby="map-desc"></svg>
+      <p class="sr-only" id="map-desc">An illustrative heat map of the Penjaringan coast. Pump Station PS-07 sits near the shore. The grid shows how fast the ground is sinking: red and amber when it sinks, teal when it has stopped, and lime when it is rising.</p>
+      <span class="map__pin" aria-hidden="true">PS-07</span>
+    </div>
+    <div class="map__side">
+      <div class="seg" role="group" aria-label="Choose a moment in time">
+        <button type="button" aria-pressed="true" data-state="then" data-rate="-0.70 m/yr" data-note="sinking under Pump Station PS-07, three years ago">3 years ago</button>
+        <button type="button" aria-pressed="false" data-state="now" data-rate="0 m/yr" data-note="sinking under Pump Station PS-07, today">Today</button>
+        <button type="button" aria-pressed="false" data-state="next" data-rate="+0.15 m" data-note="forecast rise in the next twelve months">Next 12 months</button>
+      </div>
+      <p class="map__read" aria-live="polite"><span class="map__rate">-0.70 m/yr</span><span class="map__note">sinking under Pump Station PS-07, three years ago</span></p>
+      <ul class="map__key" aria-hidden="true">
+        <li><i class="k k--hot"></i>Sinking fast</li>
+        <li><i class="k k--warm"></i>Sinking</li>
+        <li><i class="k k--root"></i>Rooted, stable</li>
+        <li><i class="k k--rise"></i>Rising</li>
+      </ul>
+      <p class="widget__note">Illustrative map. The 41 dots are seed wells.</p>
+    </div>
+  </div>
+</div>

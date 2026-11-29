@@ -29,6 +29,10 @@ theme:
   icon:
     repo: fontawesome/brands/github
 
+# Builds the home page chapters from docs/slides/*.md (see hooks/chapters.py).
+hooks:
+  - hooks/chapters.py
+
 extra_css:
   - stylesheets/extra.css
 

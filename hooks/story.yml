@@ -1,0 +1,177 @@
+# Editorial layer for the home page, merged with the slide pages by hooks/chapters.py.
+#
+# The slides in docs/slides/ already provide: title, timing, hero image, alt text and script.
+# This file adds what a slide cannot carry: a headline, a pull quote, two accent colours and
+# the data for each chapter's live widget. Every line of copy here is taken from the speaker
+# script or from the text printed on the slide images.
+#
+# Keys per chapter:
+#   n         slide number (matches "Slide N of 13" in the slide page)
+#   kicker    small label above the headline
+#   headline  big live headline (taken from the slide image)
+#   quote     pull quote, verbatim from the script
+#   colors    two accent colours [first, second]
+#   facts     big animated numbers: value (digits count up) and label
+#   widget    name of the partial in overrides/akar/ (w-<name>.html)
+#   items     data for the widget
+
+chapters:
+  - n: 1
+    kicker: "Prologue"
+    headline: "Seven seconds to midnight."
+    quote: "It does the one thing the brief says water can't: it grows Jakarta's ground back."
+    colors: ["#19f0c8", "#ffb020"]
+    facts:
+      - { value: "7 s", label: "to midnight on the Doomsday Clock" }
+      - { value: "99 AR", label: "ninety-nine years after the Rebuild" }
+      - { value: "Domain II", label: "Sink City" }
+
+  - n: 2
+    kicker: "The problem"
+    headline: "Sari has never seen her street dry."
+    quote: "Every high tide, the sea walks through her front door, so she carries her school shoes in her hand."
+    colors: ["#ff4d6d", "#ffb020"]
+    facts:
+      - { value: "6 to 8 m", label: "North Jakarta has dropped in a decade" }
+      - { value: "53 million", label: "people live in this city, and many still depend on groundwater" }
+
+  - n: 3
+    kicker: "Why the obvious fixes fail"
+    headline: "Every obvious fix breaks a rule"
+    colors: ["#ff4d6d", "#8b5cff"]
+    widget: fixes
+    items:
+      - { title: "Build higher seawalls", why: "Higher seawalls sink with the land." }
+      - { title: "Ban groundwater", why: "Banning groundwater cuts off water for millions." }
+      - { title: "Refill the aquifers", why: "It slows the sinking, but it can't lift the land back up, because squeezed clay doesn't spring back." }
+      - { title: "Abandon the coast", why: "Abandoning the coast abandons Sari." }
+    insight: "Water can't lift a city back up. Life can."
+
+  - n: 4
+    kicker: "The idea"
+    headline: "We grow Jakarta new bedrock."
+    quote: "Stone doesn't squeeze. So the ground stops sinking, even while the water keeps flowing."
+    colors: ["#19f0c8", "#c8ff3d"]
+    widget: flow
+    items:
+      - "The city's own wells"
+      - "Rock-building microbes"
+      - "Gentle electric fields"
+      - "Living stone"
+
+  - n: 5
+    kicker: "How it works"
+    headline: "Read it. Root it. Raise it."
+    quote: "Every part has a seed today."
+    colors: ["#38bdf8", "#8b5cff"]
+    widget: moves
+    items:
+      - { verb: "Read", title: "A nervous system", icon: "read", text: "Radar satellites and sensors in every well show which clay is squeezing, block by block, a year ahead." }
+      - { verb: "Root", title: "Living bedrock", icon: "root", text: "Microbes are steered into that clay and turn it to stone." }
+      - { verb: "Raise", title: "Lift what the city can't lose", icon: "raise", text: "Under the things the city can't lose, we grow thin new layers beneath the footings and lift them, millimetre by millimetre." }
+    seeds:
+      - "Europe maps ground motion from space."
+      - "A 2021 field trial used microbes to cement loose ground."
+      - "Engineers held Big Ben level by injecting beneath it."
+    leap: "The 99 AR leap is doing it in clay, at city scale."
+
+  - n: 6
+    kicker: "The water stays on"
+    headline: "The wells that sank the city now save it."
+    quote: "No household loses water at any stage."
+    colors: ["#ffd23f", "#19f0c8"]
+    widget: layers
+    facts:
+      - { value: "0", label: "households lose water, at any stage" }
+
+  - n: 7
+    kicker: "Critical infrastructure"
+    headline: "Lifelines rise first."
+    quote: "Without that, the tower would have moved well over a hundred millimetres."
+    colors: ["#4d7cff", "#ffb020"]
+    widget: lifelines
+    items:
+      - { title: "Flood pumps", text: "They keep every other district dry." }
+      - { title: "Power stations", text: "The pumps need power." }
+      - { title: "Seawall footings", text: "So the wall rises with its ground instead of sinking with it." }
+    facts:
+      - { value: "100+ mm", label: "how far Big Ben would have moved without the injections beneath it" }
+
+  - n: 8
+    kicker: "Demo, what a root crew sees"
+    headline: "Prototype: Penjaringan root map"
+    quote: "Three years ago it was sinking seventy centimetres a year. Today that's zero."
+    colors: ["#ffb020", "#ff3da5"]
+    widget: map
+    facts:
+      - { value: "0.70 to 0 m/yr", label: "sinking under Pump Station PS-07, three years ago versus today" }
+      - { value: "+0.15 m", label: "forecast rise in the next twelve months" }
+      - { value: "41", label: "wells became seed wells" }
+      - { value: "0", label: "homes lost water" }
+
+  - n: 9
+    kicker: "Modelled impact"
+    headline: "Ten years: the ground comes back"
+    quote: "For the first time, the line goes up."
+    colors: ["#c8ff3d", "#19f0c8"]
+    widget: chart
+    # Freeboard above high tide in metres, one value per year (Year 0 to Year 10), read from the slide chart.
+    chart:
+      status_quo: [1.2, 0.5, -0.2, -0.9, -1.6, -2.3, -3.0, -3.7, -4.4, -5.1, -5.8]
+      akar: [1.2, 0.75, 0.6, 0.65, 0.8, 0.95, 1.1, 1.25, 1.4, 1.55, 1.7]
+      note: "Illustrative model, not guaranteed. Rooting and rise rates are assumptions."
+    items:
+      - { when: "Year 2", text: "status quo: the pump falls below high tide", tone: "warn" }
+      - { when: "Year 3", text: "with Akar: the ground under PS-07 stops sinking", tone: "good" }
+      - { when: "+1.1 m", text: "of ground regained under the pump by year 10", tone: "good" }
+
+  - n: 10
+    kicker: "People"
+    headline: "Grown by the kampung"
+    quote: "Grown by the kampung, not done to it."
+    colors: ["#ff8a3d", "#ff3da5"]
+    widget: people
+    items:
+      - { title: "Root Crews", text: "Residents are trained and paid as root crews, so the skills and wages stay local." }
+      - { title: "Ground Councils", text: "Elected Ground Councils choose which streets root first and approve every lift." }
+      - { title: "Water Guarantee", text: "No household loses water, with subsidised tariffs for low-income families." }
+      - { title: "Alerts in Bahasa", text: "Alerts go out in Bahasa Indonesia, by SMS and loudspeaker, seventy-two hours before a dangerous tide, on any phone." }
+    facts:
+      - { value: "72 h", label: "of warning before a dangerous tide" }
+
+  - n: 11
+    kicker: "Roadmap and measures"
+    headline: "Root by root, for 10+ years"
+    quote: "Root by root, for ten years and beyond."
+    colors: ["#19f0c8", "#8b5cff"]
+    widget: roadmap
+    items:
+      - { when: "Years 0 to 2", title: "Pilot", text: "Root the ground under 3 Penjaringan pump stations: 500 seed wells, 1 Ground Council." }
+      - { when: "Years 2 to 5", title: "Lifelines", text: "Every flood pump, substation and seawall footing in North Jakarta rooted and rising." }
+      - { when: "Years 5 to 10", title: "Neighbourhoods", text: "Root crews in every coastal kampung; homes rise with their streets." }
+      - { when: "Year 10+", title: "A living city", text: "Roots keep growing wherever the twin sees sinking. Jakarta maintains itself." }
+    leap: "Radar maps, rock-building microbes and ground injection exist today. Akar joins them into a foundation that grows wherever the city sinks."
+    measures:
+      - "Sinking under lifelines: zero by year 3"
+      - "Ground regained under critical assets"
+      - "Households with secure water: 100%"
+
+  - n: 12
+    kicker: "The closer"
+    headline: "Sari's street is dry. Jakarta is rising."
+    quote: "Jakarta doesn't have to keep sinking. It can grow."
+    colors: ["#ffd23f", "#c8ff3d"]
+    facts:
+      - { value: "53 million", label: "people whose ground Akar can give back" }
+
+  - n: 13
+    kicker: "Appendix, Q&A"
+    headline: "Ready answers for the judges"
+    colors: ["#8b5cff", "#38bdf8"]
+    widget: qa
+    items:
+      - { q: "Why not just stop groundwater?", a: "The brief says residents rely on it. Stone-knit clay can't squeeze, so pumping continues and no home loses supply." }
+      - { q: "Won't stone block the water?", a: "Roots grow only in the clay layers, steered by electric fields. The sand aquifers that carry water stay open." }
+      - { q: "Are the microbes safe?", a: "Field trials switched on microbes already in the soil. By-products are pumped out and treated at the wellhead." }
+      - { q: "Doesn't lifting add weight?", a: "Lifts are grown millimetres at a time beneath footings, the same way engineers held Big Ben level." }
+      - { q: "What's actually new?", a: "Microbes already make stone in sand. Akar steers them into clay at city scale, and uses them to lift." }

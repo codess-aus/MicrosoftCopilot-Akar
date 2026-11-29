@@ -1,0 +1,18 @@
+{#- Chapter 7: the lifelines that rise first. Each ground block grows taller than the last, lifting its card. -#}
+{% from "akar/macros.html" import icon %}
+{% set icons = ['pump', 'bolt', 'wall'] %}
+<div class="widget widget--lifelines" data-reveal>
+  <h3 class="widget__title">What rises first</h3>
+  <ol class="lifelines">
+    {% for item in ch['items'] -%}
+    <li class="lift" style="--i: {{ loop.index0 }}">
+      <div class="lift__card">
+        <span class="lift__icon">{{ icon(icons[loop.index0]) }}</span>
+        <h3>{{ item.title | e }}</h3>
+        <p>{{ item.text | e }}</p>
+      </div>
+      <span class="lift__ground" aria-hidden="true"></span>
+    </li>
+    {% endfor %}
+  </ol>
+</div>

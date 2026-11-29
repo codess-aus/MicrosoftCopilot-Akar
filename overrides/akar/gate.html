@@ -1,0 +1,17 @@
+{#- The entry gate. Browsers only allow sound after a click, and WCAG asks that audio never starts
+    uninvited, so the visitor picks music or silence here. Hidden by CSS when JavaScript is off. -#}
+{% from "akar/macros.html" import icon %}
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-desc">
+  <div class="gate__bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="gate__card">
+    <p class="gate__eyebrow">A hackathon showcase</p>
+    <p class="gate__title" id="gate-title">Akar</p>
+    <p class="gate__tag">Jakarta grows its ground back.</p>
+    <p class="gate__desc" id="gate-desc">Best with sound on. The soundtrack is calm spa music, composed live in your browser. You can pause it or turn it down at any time.</p>
+    <div class="gate__actions">
+      <button type="button" class="btn btn--primary" data-gate="music" id="gate-music">{{ icon('music') }} Enter with calming music</button>
+      <button type="button" class="btn btn--ghost" data-gate="silent">Enter in silence</button>
+    </div>
+    <p class="gate__hint">Press <kbd>Esc</kbd> to enter in silence.</p>
+  </div>
+</div>

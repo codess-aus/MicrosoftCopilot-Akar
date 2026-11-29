@@ -1,0 +1,27 @@
+{#- Top bar: brand, the chapter you are in, and the experience controls (music, volume, motion, pitch). -#}
+{% from "akar/macros.html" import icon %}
+<header class="topbar">
+  <a class="brand" href="#top">
+    {{ icon('root', 'brand__mark') }}<span class="brand__name">akar</span>
+    <span class="sr-only">Jakarta grows its ground back. Back to the top.</span>
+  </a>
+
+  <p class="topbar__now" aria-hidden="true"><span class="topbar__num">00</span><span class="topbar__label">Prologue</span></p>
+
+  <div class="controls">
+    <button type="button" class="pill" id="music-toggle" aria-pressed="false">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="pill__text">Music</span>
+    </button>
+    <label class="vol" for="music-volume">
+      <span class="sr-only">Music volume</span>
+      <input id="music-volume" type="range" min="0" max="100" step="1" value="80">
+    </label>
+    <button type="button" class="pill" id="motion-toggle" aria-pressed="false" aria-label="Pause motion">
+      {{ icon('wave') }}<span class="pill__text">Motion</span>
+    </button>
+    <button type="button" class="pill pill--hot" data-tour-start>
+      {{ icon('play') }}<span class="pill__text">Play the pitch</span>
+    </button>
+  </div>
+</header>

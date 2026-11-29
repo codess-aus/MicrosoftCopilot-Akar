@@ -1,0 +1,17 @@
+{#- The pitch player. Hidden until the tour starts. It auto-scrolls through the chapters on the real script
+    timings (7 minutes in total) and pauses the moment the visitor scrolls, so nobody is ever trapped. -#}
+{% from "akar/macros.html" import icon %}
+<div class="tourbar" id="tourbar" role="region" aria-label="Pitch player" hidden>
+  <button type="button" class="icon-btn icon-btn--lg" id="tour-toggle" aria-label="Pause the pitch">
+    <span class="tour-ico tour-ico--pause">{{ icon('pause') }}</span>
+    <span class="tour-ico tour-ico--play">{{ icon('play') }}</span>
+  </button>
+  <div class="tourbar__mid">
+    <p class="tourbar__chapter" id="tour-chapter">Chapter 1</p>
+    <div class="tourbar__track" id="tour-progress" role="progressbar" aria-label="Pitch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span></span>
+    </div>
+  </div>
+  <p class="tourbar__time"><span id="tour-time">0:00</span> / {{ akar.total_label }}</p>
+  <button type="button" class="icon-btn" id="tour-stop" aria-label="Close the pitch player">{{ icon('close') }}</button>
+</div>

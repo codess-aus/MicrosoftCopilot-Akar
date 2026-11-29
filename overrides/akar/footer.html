@@ -1,0 +1,17 @@
+{#- Footer: honesty first (this is a showcase and a model, not a promise), then credits. -#}
+{% from "akar/macros.html" import icon %}
+<footer class="footer">
+  <div class="footer__inner">
+    <p class="footer__brand">{{ icon('root') }} akar</p>
+    <div class="footer__text">
+      <p>A showcase entry built with Microsoft Copilot. It is not competing for prizes.</p>
+      <p>Sari is illustrative. Figures come from the hackathon brief's imagined future, not present-day population or subsidence estimates. Modelled outcomes are illustrative, not guarantees.</p>
+      <p>The soundtrack is composed live in your browser, so it never plays quite the same way twice. Set in Plus Jakarta Sans, the typeface drawn for Jakarta's own city identity.</p>
+    </div>
+    <ul class="footer__links">
+      <li><a class="link" href="{{ 'references/' | url }}">References</a></li>
+      <li><a class="link" href="{{ akar.chapters[0].url | url }}">Text version of every slide</a></li>
+      <li><a class="link" href="{{ config.repo_url }}" target="_blank" rel="noopener">{{ icon('github') }} Source on GitHub</a></li>
+    </ul>
+  </div>
+</footer>

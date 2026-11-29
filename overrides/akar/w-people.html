@@ -1,0 +1,16 @@
+{#- Chapter 10: the community owns the work. A crop of slide 10 (the kampung at dusk) sits beside four cards
+    that tilt toward the pointer on fine-pointer devices. -#}
+{% from "akar/macros.html" import icon %}
+{% set icons = ['crew', 'council', 'drop', 'bell'] %}
+<div class="widget widget--people" data-reveal>
+  <figure class="people__art" aria-hidden="true"><img src="{{ 'assets/scenes/10.webp' | url }}" alt="" width="600" height="895" loading="lazy" decoding="async"></figure>
+  <ul class="people">
+    {% for item in ch['items'] -%}
+    <li class="person" data-tilt style="--i: {{ loop.index0 }}">
+      <span class="person__icon">{{ icon(icons[loop.index0]) }}</span>
+      <h3>{{ item.title | e }}</h3>
+      <p>{{ item.text | e }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

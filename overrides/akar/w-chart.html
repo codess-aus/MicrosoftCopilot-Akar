@@ -1,0 +1,50 @@
+{#- Chapter 9: freeboard above high tide over ten years (the line goes up).
+    widgets.js draws the SVG from the two data series below and wires the year slider.
+    The same numbers are rendered as a plain table inside <details> for screen readers and curious judges. -#}
+{% from "akar/macros.html" import icon %}
+{% set sq = ch.chart.status_quo %}
+{% set ak = ch.chart.akar %}
+<div class="widget widget--chart" data-chart data-status-quo='{{ sq | tojson }}' data-akar='{{ ak | tojson }}' data-reveal>
+  <h3 class="widget__title">Freeboard above high tide at Pump Station PS-07</h3>
+  <div class="chart">
+    <div class="chart__plot">
+      <svg class="chart__svg" viewBox="0 0 720 400" role="img" aria-labelledby="chart-desc"></svg>
+      <p class="sr-only" id="chart-desc">A line chart over ten years of the height of the ground at the pump above high tide, in metres. Without Akar it falls from 1.2 to minus 5.8. With Akar it dips slightly, then climbs to plus 1.7. The full numbers are in the table below.</p>
+    </div>
+
+    <div class="chart__side">
+      <p class="chart__legend">
+        <span class="key key--sq"><i></i>Status quo</span>
+        <span class="key key--akar"><i></i>Akar</span>
+      </p>
+      <p class="chart__read">
+        <span class="chart__year">Year <output id="chart-year" for="chart-scrub">10</output></span>
+        <span class="chart__val chart__val--akar"><b data-akar-val>+1.7 m</b> with Akar</span>
+        <span class="chart__val chart__val--sq"><b data-sq-val>&minus;5.8 m</b> status quo</span>
+      </p>
+      <label class="scrub" for="chart-scrub">
+        <span>Scrub through the ten years</span>
+        <input id="chart-scrub" type="range" min="0" max="{{ ak | length - 1 }}" step="1" value="{{ ak | length - 1 }}">
+      </label>
+      <ul class="beats">
+        {% for beat in ch['items'] -%}
+        <li class="beat beat--{{ beat.tone }}"><b>{{ beat.when | e }}</b><span>{{ beat.text | e }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <details class="datatable">
+    <summary>{{ icon('doc') }} Show the numbers as a table</summary>
+    <table>
+      <caption class="sr-only">Freeboard above high tide in metres, by year</caption>
+      <thead><tr><th scope="col">Year</th><th scope="col">Status quo (m)</th><th scope="col">Akar (m)</th></tr></thead>
+      <tbody>
+        {% for value in ak -%}
+        <tr><th scope="row">{{ loop.index0 }}</th><td>{{ ('%+.1f' | format(sq[loop.index0])) | replace('-', '&minus;') }}</td><td>{{ ('%+.1f' | format(value)) | replace('-', '&minus;') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+  <p class="widget__note">{{ ch.chart.note | e }}</p>
+</div>

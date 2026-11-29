@@ -1,0 +1,6 @@
+{#- Shared template helpers for the Akar home page. -#}
+
+{#- Draws one icon from the sprite in icons.html. Icons are decorative; the text next to them carries the meaning. -#}
+{% macro icon(name, class='') -%}
+<svg class="icon{{ ' ' ~ class if class }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"/></svg>
+{%- endmacro %}

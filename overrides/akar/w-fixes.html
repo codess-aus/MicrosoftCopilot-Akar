@@ -1,0 +1,15 @@
+{#- Chapter 3: four obvious fixes, each struck out in turn, then the insight that answers them. -#}
+{% from "akar/macros.html" import icon %}
+<div class="widget widget--fixes" data-reveal>
+  <h3 class="widget__title">Four obvious fixes, four broken rules</h3>
+  <ul class="fixes">
+    {% for item in ch['items'] -%}
+    <li class="fix" style="--i: {{ loop.index0 }}">
+      <span class="fix__x">{{ icon('cross') }}</span>
+      <p class="fix__title"><span>{{ item.title | e }}</span></p>
+      <p class="fix__why">{{ item.why | e }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="insight">{{ icon('root', 'insight__icon') }}<span>{{ ch.insight | e }}</span></p>
+</div>

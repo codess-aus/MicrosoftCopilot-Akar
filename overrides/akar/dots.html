@@ -1,0 +1,9 @@
+{#- Chapter dots: a fixed side rail on wide screens (hidden on small ones, where the top bar names the chapter).
+    scroll.js sets aria-current on the active one. -#}
+<nav class="dots" aria-label="Chapters">
+  <ol>
+    {% for ch in akar.chapters -%}
+    <li><a href="#chapter-{{ ch.n }}" data-dot="{{ ch.n }}"><span class="sr-only">Chapter {{ ch.n }}: {{ ch.headline | e }}</span><i aria-hidden="true"></i></a></li>
+    {% endfor %}
+  </ol>
+</nav>

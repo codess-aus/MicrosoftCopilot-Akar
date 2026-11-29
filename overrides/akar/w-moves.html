@@ -1,0 +1,23 @@
+{#- Chapter 5: Read it, Root it, Raise it, plus the real-world seed behind each part. -#}
+{% from "akar/macros.html" import icon %}
+<div class="widget widget--moves" data-reveal>
+  <ol class="moves">
+    {% for move in ch['items'] -%}
+    <li class="move" data-tilt style="--i: {{ loop.index0 }}">
+      <span class="move__verb">{{ move.verb | e }} it</span>
+      <span class="move__icon">{{ icon(move.icon) }}</span>
+      <h3 class="move__title">{{ move.title | e }}</h3>
+      <p class="move__text">{{ move.text | e }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="seeds">
+    <h3 class="widget__title">Every part has a seed today</h3>
+    <ul>
+      {% for seed in ch.seeds -%}
+      <li>{{ icon('check') }}<span>{{ seed | e }}</span></li>
+      {% endfor %}
+    </ul>
+    <p class="leap">{{ ch.leap | e }}</p>
+  </div>
+</div>

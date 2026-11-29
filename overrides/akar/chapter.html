@@ -1,0 +1,70 @@
+{#- One chapter of the story. Expects `ch` from the loop in home.html.
+    Slide pages supply title, timing, picture, alt text and script; hooks/story.yml supplies the rest. -#}
+{% from "akar/macros.html" import icon %}
+<section class="chapter{{ ' is-flip' if ch.n is even }}" id="chapter-{{ ch.n }}" data-chapter="{{ ch.n }}"
+  data-kicker="{{ ch.kicker | e }}" data-headline="{{ ch.headline | e }}" data-thumb="{{ ch.thumb | url }}"
+  {%- if ch.timing %} data-start="{{ ch.timing.start }}" data-end="{{ ch.timing.end }}"{% endif %}
+  style="--c1: {{ ch.colors[0] }}; --c2: {{ ch.colors[1] }}" aria-labelledby="ch-{{ ch.n }}-title">
+
+  <span class="chapter__num" aria-hidden="true">{{ ch.nn }}</span>
+
+  <div class="chapter__inner">
+    <header class="chapter__head" data-reveal>
+      <p class="chips">
+        <span class="chip chip--n">Chapter {{ ch.nn }}</span>
+        <span class="chip">{{ ch.kicker | e }}</span>
+        <span class="chip chip--time">{{ ch.timing.label if ch.timing else 'Q&amp;A only' }}</span>
+      </p>
+      <h2 class="chapter__title" id="ch-{{ ch.n }}-title">{{ ch.headline | e }}</h2>
+    </header>
+
+    <div class="chapter__stage">
+      <figure class="frame" data-tilt data-reveal="zoom">
+        <div class="frame__glow" aria-hidden="true"><img src="{{ ch.thumb | url }}" alt="" width="480" height="270" loading="lazy" decoding="async"></div>
+        <div class="frame__box">
+          <img class="frame__img" src="{{ ch.img | url }}" alt="{{ ch.alt | e }}" width="{{ ch.w }}" height="{{ ch.h }}"
+            {%- if ch.n == 1 %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+          <span class="frame__shine" aria-hidden="true"></span>
+          <button type="button" class="icon-btn frame__zoom" data-lightbox aria-label="Open slide {{ ch.n }} full size">{{ icon('expand') }}</button>
+        </div>
+        <figcaption class="frame__cap">
+          <a class="link" href="{{ ch.full | url }}" target="_blank" rel="noopener">Original PNG</a>
+          <a class="link" href="{{ ch.url | url }}">{{ icon('doc') }} Text version of this slide</a>
+        </figcaption>
+      </figure>
+
+      <div class="chapter__text" data-reveal>
+        {% if ch.quote %}
+        <blockquote class="pull"><p>{{ ch.quote | e }}</p></blockquote>
+        {% endif %}
+        {% if ch.words %}
+        <div class="card">
+          <p class="card__label">The script{% if ch.timing %}, {{ ch.timing.label }}{% endif %}</p>
+          <p class="script">{% for word in ch.words %}<span class="w">{{ word | e }}</span> {% endfor %}</p>
+        </div>
+        {% endif %}
+        {#- The Q&A slide has no script, only a crib sheet of answers to harder questions. -#}
+        {% if ch.crib %}
+        <div class="card">
+          <p class="card__label">Presenter crib</p>
+          <dl class="crib">
+            {% for item in ch.crib -%}
+            <div><dt>{{ item.label | e }}</dt><dd>{{ item.text | e }}</dd></div>
+            {% endfor %}
+          </dl>
+          <p><a class="link" href="{{ 'references/' | url }}">{{ icon('doc') }} Read the full references</a></p>
+        </div>
+        {% endif %}
+        {% if ch.facts %}
+        <ul class="facts{{ ' facts--four' if ch.facts | length == 4 }}">
+          {% for fact in ch.facts -%}
+          <li class="fact" style="--len: {{ fact.value | length }}"><span class="fact__value" data-count>{{ fact.value | e }}</span><span class="fact__label">{{ fact.label | e }}</span></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if ch.widget %}{% include "akar/w-" ~ ch.widget ~ ".html" %}{% endif %}
+  </div>
+</section>

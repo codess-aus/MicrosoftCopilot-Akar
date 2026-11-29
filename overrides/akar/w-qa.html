@@ -1,0 +1,13 @@
+{#- Chapter 13: the judges' questions as an accessible accordion (native <details>, no JavaScript needed). -#}
+{% from "akar/macros.html" import icon %}
+<div class="widget widget--qa" data-reveal>
+  <h3 class="widget__title">Questions the judges may ask</h3>
+  <div class="qa">
+    {% for item in ch['items'] -%}
+    <details class="qa__item"{{ ' open' if loop.first }}>
+      <summary><span class="qa__q">{{ item.q | e }}</span><span class="qa__plus" aria-hidden="true">{{ icon('plus') }}</span></summary>
+      <p class="qa__a">{{ item.a | e }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</div>

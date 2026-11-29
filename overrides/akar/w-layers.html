@@ -1,0 +1,58 @@
+{#- Chapter 6: a cross-section of the ground. Roots grow only in the clay; the water keeps flowing through the sand.
+    The wording follows the chapter 6 script. All motion is CSS, started by the .in-view class. -#}
+<div class="widget widget--layers" data-reveal>
+  <h3 class="widget__title">Under Sari's street</h3>
+  <div class="layers">
+    <svg class="layers__svg" viewBox="0 0 960 400" role="img" aria-labelledby="layers-desc">
+      <desc id="layers-desc">A cross-section of the ground. Glowing roots spread through two clay layers. Water keeps flowing through the two sand layers between them, past a seed well.</desc>
+      <defs>
+        <linearGradient id="g-clay" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6a4a8a"/><stop offset="1" stop-color="#3f2d5e"/></linearGradient>
+        <linearGradient id="g-sand" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9a441"/><stop offset="1" stop-color="#9a6f26"/></linearGradient>
+        <filter id="f-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+
+      <!-- Sky glow and street level -->
+      <rect x="0" y="0" width="960" height="130" fill="none"/>
+      <g class="layers__house">
+        <path d="M70 128V92h80v36" fill="#0b1226" stroke="#ffd23f" stroke-width="2"/>
+        <path d="M60 94 110 62l50 32z" fill="#0b1226" stroke="#ffd23f" stroke-width="2"/>
+        <path d="M82 128V70M138 128V70" stroke="#ffd23f" stroke-width="2"/>
+        <rect x="100" y="104" width="20" height="24" fill="#ffd23f" opacity=".85"/>
+      </g>
+      <g class="layers__well">
+        <path d="M434 130V98h60v32" fill="#0b1226" stroke="#19f0c8" stroke-width="2"/>
+        <path d="M424 100 464 74l40 26" fill="none" stroke="#19f0c8" stroke-width="2"/>
+        <path d="M464 100V128" stroke="#19f0c8" stroke-width="2"/>
+      </g>
+
+      <!-- Strata: clay, sand, clay, sand -->
+      <rect class="stratum stratum--clay" x="0" y="130" width="960" height="70" fill="url(#g-clay)"/>
+      <rect class="stratum stratum--sand" x="0" y="200" width="960" height="60" fill="url(#g-sand)"/>
+      <rect class="stratum stratum--clay" x="0" y="260" width="960" height="70" fill="url(#g-clay)"/>
+      <rect class="stratum stratum--sand" x="0" y="330" width="960" height="70" fill="url(#g-sand)"/>
+
+      <!-- The seed well shaft -->
+      <rect x="456" y="128" width="16" height="272" rx="3" fill="#050816" opacity=".85"/>
+
+      <!-- Water: dashes slide along each sand layer -->
+      <path class="layers__water" d="M0 230H960" pathLength="1"/>
+      <path class="layers__water layers__water--b" d="M0 366H960" pathLength="1"/>
+
+      <!-- Roots: they only grow in the clay -->
+      <g class="layers__roots" filter="url(#f-glow)">
+        <path pathLength="1" style="--d: 0" d="M464 160C400 150 340 170 280 158S160 170 40 150"/>
+        <path pathLength="1" style="--d: 1" d="M464 166C530 150 600 176 680 160S850 172 940 150"/>
+        <path pathLength="1" style="--d: 2" d="M340 164C330 184 300 190 270 196M600 170C612 188 640 192 670 197"/>
+        <path pathLength="1" style="--d: 3" d="M464 290C410 280 350 300 290 288S170 300 50 282"/>
+        <path pathLength="1" style="--d: 4" d="M464 296C530 282 600 306 690 292S860 302 930 284"/>
+        <path pathLength="1" style="--d: 5" d="M360 296C350 316 322 322 292 328M640 298C652 316 682 322 714 327"/>
+      </g>
+    </svg>
+
+    <ul class="layers__legend">
+      <li><span class="swatch swatch--clay"></span><span><strong>Clay layers that squeeze.</strong> The roots grow only here.</span></li>
+      <li><span class="swatch swatch--sand"></span><span><strong>Sand layers that carry the water.</strong> They stay open, so the taps keep running.</span></li>
+      <li><span class="swatch swatch--well"></span><span><strong>Seed wells.</strong> The wells that sank the city, so there is no new drilling in anyone's home.</span></li>
+    </ul>
+  </div>
+</div>

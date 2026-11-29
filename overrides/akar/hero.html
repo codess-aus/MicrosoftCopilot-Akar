@@ -1,0 +1,43 @@
+{#- The opening screen: dusk Jakarta, a canvas of living roots and fireflies, and the wordmark.
+    The "seven seconds to midnight" clock ticks in pure CSS. -#}
+{% from "akar/macros.html" import icon %}
+<header class="hero" id="top">
+  <div class="hero__aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="hero__art" aria-hidden="true">
+    <img src="{{ 'assets/scenes/01.webp' | url }}" alt="" width="720" height="899" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero__rays" aria-hidden="true"></div>
+  <canvas class="hero__canvas" id="roots" aria-hidden="true"></canvas>
+
+  <div class="hero__inner">
+    <p class="hero__eyebrow"><span class="live-dot" aria-hidden="true"></span> Hackathon showcase &middot; Domain II: Sink City &middot; 99 AR</p>
+    <h1 class="hero__title">
+      <span class="sr-only">Akar</span>
+      <span class="hero__word" aria-hidden="true"><span style="--i:0">A</span><span style="--i:1">k</span><span style="--i:2">a</span><span style="--i:3">r</span></span>
+    </h1>
+    <p class="hero__tag">Jakarta grows its ground back.</p>
+    <p class="hero__sub">Akar is Indonesian for <em>root</em>. A showcase entry built with Microsoft Copilot.</p>
+    <div class="hero__cta">
+      <button type="button" class="btn btn--primary" data-tour-start>{{ icon('play') }} Play the {{ akar.total_label | replace(':00', '') }}-minute pitch</button>
+      <a class="btn btn--ghost" href="#chapter-1">Scroll the story {{ icon('down') }}</a>
+    </div>
+    <p class="hero__hint">Tap or click the water to plant a root.</p>
+  </div>
+
+  <div class="clock" role="img" aria-label="A clock hand ticking the last seven seconds to midnight">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="clock__face" cx="60" cy="60" r="56"/>
+      {#- 60 ticks; every fifth is longer. -#}
+      {% for i in range(60) -%}
+      <line class="clock__tick{{ ' clock__tick--big' if i % 5 == 0 }}" x1="60" y1="7" x2="60" y2="{{ 14 if i % 5 == 0 else 11 }}" transform="rotate({{ i * 6 }} 60 60)"/>
+      {% endfor %}
+      {#- The last 7 ticks before midnight (42 degrees) glow red. -#}
+      <path class="clock__danger" d="M29.2 25.8A46 46 0 0 1 60 14"/>
+      <g class="clock__hand"><line x1="60" y1="64" x2="60" y2="17"/></g>
+      <circle class="clock__pin" cx="60" cy="60" r="4"/>
+    </svg>
+    <p class="clock__label"><strong>7</strong> seconds to midnight</p>
+  </div>
+
+  <a class="hero__cue" href="#chapter-1"><span class="sr-only">Scroll to chapter 1</span><span class="cue" aria-hidden="true"></span></a>
+</header>

@@ -1,0 +1,20 @@
+{#- The closing screen: the three verbs, the thank-you line from the script, and the next steps for a judge. -#}
+{% from "akar/macros.html" import icon %}
+<section class="finale" id="finale" aria-label="Thank you and next steps">
+  <div class="finale__glow" aria-hidden="true"><i></i><i></i></div>
+  <div class="finale__inner" data-reveal>
+    <p class="chips"><span class="chip chip--n">The vision</span><span class="chip">Thank you</span></p>
+    <h2 class="finale__title">
+      <span class="finale__line">Read it.</span>
+      <span class="finale__line finale__line--outline">Root it.</span>
+      <span class="finale__line">Raise it.</span>
+    </h2>
+    <p class="finale__thanks">Jakarta doesn't have to keep sinking. It can grow.</p>
+    <div class="finale__cta">
+      <button type="button" class="btn btn--primary" data-tour-start>{{ icon('replay') }} Play the pitch again</button>
+      <a class="btn btn--ghost" href="{{ akar.chapters[0].url | url }}">{{ icon('doc') }} Read the text version</a>
+      <a class="btn btn--ghost" href="{{ 'references/' | url }}">{{ icon('doc') }} References</a>
+      <a class="btn btn--ghost" href="{{ config.repo_url }}" target="_blank" rel="noopener">{{ icon('github') }} View the code</a>
+    </div>
+  </div>
+</section>

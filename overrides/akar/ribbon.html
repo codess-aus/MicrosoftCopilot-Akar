@@ -1,0 +1,18 @@
+{#- Two kinetic text ribbons that slide in opposite directions. Decorative, so hidden from screen readers.
+    Each track holds the phrase four times; CSS slides it by half its width for a seamless loop. -#}
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon__row">
+    <div class="ribbon__track">
+      {% for i in range(4) -%}
+      <span>Read it</span><i></i><span class="is-outline">Root it</span><i></i><span>Raise it</span><i></i>
+      {%- endfor %}
+    </div>
+  </div>
+  <div class="ribbon__row ribbon__row--rev">
+    <div class="ribbon__track">
+      {% for i in range(4) -%}
+      <span class="is-outline">Seven seconds to midnight</span><i></i><span>Sink City</span><i></i><span class="is-outline">99 AR</span><i></i><span>Jakarta grows its ground back</span><i></i>
+      {%- endfor %}
+    </div>
+  </div>
+</div>

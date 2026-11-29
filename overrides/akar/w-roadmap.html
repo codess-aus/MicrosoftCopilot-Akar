@@ -1,0 +1,25 @@
+{#- Chapter 11: four phases along a root line that grows as you scroll (--p is set by scroll.js), then the measures. -#}
+{% from "akar/macros.html" import icon %}
+<div class="widget widget--roadmap" data-reveal>
+  <ol class="roadmap">
+    {% for item in ch['items'] -%}
+    <li class="phase" style="--i: {{ loop.index0 }}">
+      <span class="phase__node" aria-hidden="true"></span>
+      <p class="phase__when">{{ item.when | e }}</p>
+      <h3 class="phase__title">{{ item.title | e }}</h3>
+      <p class="phase__text">{{ item.text | e }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="roadmap__foot">
+    <p class="leap">{{ ch.leap | e }}</p>
+    <div class="measures">
+      <h3 class="widget__title">Measures</h3>
+      <ul>
+        {% for measure in ch.measures -%}
+        <li>{{ icon('check') }}<span>{{ measure | e }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+{#- Chapter 4: the four-step chain from the city's wells to living stone, joined by a glowing wire.
+    The backdrop is a crop of slide 4 (glowing stone growing through the layers of ground), drifting slowly as you scroll. -#}
+{% from "akar/macros.html" import icon %}
+{% set icons = ['well', 'microbe', 'bolt', 'stone'] %}
+<div class="widget widget--flow" data-reveal>
+  <div class="flow__art" aria-hidden="true"><img src="{{ 'assets/scenes/04.webp' | url }}" alt="" width="720" height="862" loading="lazy" decoding="async"></div>
+  <div class="flow__body">
+    <h3 class="widget__title">From the city's wells to living stone</h3>
+    <ol class="flow">
+      {% for step in ch['items'] -%}
+      <li class="flow__step" style="--i: {{ loop.index0 }}">
+        <span class="flow__icon">{{ icon(icons[loop.index0]) }}</span>
+        <span class="flow__n">{{ loop.index }}</span>
+        <p class="flow__label">{{ step | e }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>
