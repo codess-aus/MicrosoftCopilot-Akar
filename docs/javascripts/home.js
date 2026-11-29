@@ -39,3 +39,39 @@ if (soundButton && soundLabel && AudioContextClass) {
     }
   });
 }
+
+const motionButton = document.querySelector(".motion-toggle");
+const motionLabel = document.querySelector(".motion-label");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (motionButton && motionLabel) {
+  const updateMotionControl = () => {
+    motionButton.hidden = reducedMotion.matches;
+  };
+  updateMotionControl();
+  reducedMotion.addEventListener("change", updateMotionControl);
+
+  motionButton.addEventListener("click", () => {
+    const paused = motionButton.getAttribute("aria-pressed") !== "true";
+    document.documentElement.classList.toggle("motion-paused", paused);
+    motionButton.setAttribute("aria-pressed", String(paused));
+    motionLabel.textContent = paused ? "RESUME MOTION" : "PAUSE MOTION";
+  });
+}
+
+// Content remains visible without JavaScript or when reduced motion is requested.
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll(".intro-grid, .stat-row, .manifesto-content, .section-heading, .method-card, .people-copy, .pitch-card, .closing h2").forEach((element) => {
+    element.classList.add("reveal");
+    observer.observe(element);
+  });
+}
